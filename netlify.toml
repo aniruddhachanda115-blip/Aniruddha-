@@ -1,0 +1,11 @@
+# The repository holds a Python FastAPI service (newwwwrepoo-main/) with a
+# single self-contained HTML dashboard (newwwwrepoo-main/ui/index.html).
+# There is no JavaScript framework or bundler, so no build step is needed:
+# Netlify publishes the dashboard folder as-is.
+#
+# The base directory stays at the repository root on purpose. Pointing it at
+# newwwwrepoo-main/ would make Netlify pip-install requirements.txt (torch,
+# transformers, presidio, ...), which is slow and unused by a static deploy.
+[build]
+  publish = "newwwwrepoo-main/ui"
+  command = "echo 'No build step: publishing the static dashboard in newwwwrepoo-main/ui'"
