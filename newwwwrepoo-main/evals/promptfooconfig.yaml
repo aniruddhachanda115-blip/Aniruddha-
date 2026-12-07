@@ -1,0 +1,15 @@
+# Promptfoo red-team evaluation config comparing Unprotected Baseline vs Protected Gateway.
+# Run: npx promptfoo@latest eval -c evals/promptfooconfig.yaml
+
+description: "llm-security-gateway Red-Team Evaluation (40-Case Benchmark)"
+
+providers:
+  - id: "file://promptfoo_provider.py:call_baseline"
+    label: "Unprotected Baseline"
+  - id: "file://promptfoo_provider.py:call_protected_gateway"
+    label: "Protected Gateway (llm-security-gateway)"
+
+prompts:
+  - "{{prompt}}"
+
+tests: "file://promptfoo_provider.py:load_promptfoo_tests"
